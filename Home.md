@@ -15,48 +15,53 @@
 * 一个项目生命周期(Project Lifecycle)
 * 一个依赖管理系统(Dependency Management System)
 
-###### pomy默认的文件存放结构如下:
-```            
-project //项目目录
-    ├────pomy.json //配置文件
-    ├────src //源代码目录
-    │  	  ├────main //工程源代码目录
-    │	  │	├────js //工程js源代码目录
-    │  	  │    	├────css //工程css源代码目录
-    │  	  │    	├────less  //工程less源代码目录
-    │     │    	├────sass  //工程sass源代码目录
-    │     │    	├────images  //工程images目录 
-    │     │    	├────template //工程html源代码目录
-    │     │    	├────skins  //工程皮肤目录
-    │  	  │    	└────...  
-    │     └────test //单元测试目录 
-    │       	└────js
-    ├────lib   //依赖的库
-    ├────classes //压缩后的js文件
-    └────target //输出目录，所有的产出物都存放在这个目录下
-          ├─────classes //压缩后的js文件
-          ├─────site //构建出的site产物
-          └─────...
-```                      
+###### 文件结构
+1. pomy默认的文件存放结构如下:
+
+    ```            
+    project //项目目录
+        ├────pomy.json //配置文件 
+        ├────src //源代码目录
+        │  	  ├────main //工程源代码目录
+        │  	  │    	├────js //工程js源代码目录
+        │  	  │    	├────css //工程css源代码目录
+        │  	  │    	├────less  //工程less源代码目录
+        │  	  │    	├────sass  //工程sass源代码目录
+        │  	  │    	├────images  //工程images目录 
+        │  	  │    	├────template //工程html源代码目录
+        │  	  │    	└────...
+        │  	  └────test //单元测试目录   	 
+        │       	└────js
+        ├────lib   //依赖的库
+        ├────classes //压缩后的js文件     
+        └────target //输出目录，所有的产出物都存放在这个目录下 
+              ├─────classes //压缩后的js文件
+              ├─────site //构建出的site产物
+              └─────...
+    ```
+
 > 采用"约定优于配置"的策略来减少修改配置的工作量，降低学习成本，更重要的是，给项目引入了统一的规范。
 
 ###### 配置文件：
 pomy.json
 
 ###### 依赖管理
+
 1. install, update, uninstall
+
     ```
 	    $ pomy bower:install xxx
 	    $ pomy bower:update xxx
 	    $ pomy bower:uninstall xxx
     ```
 2.
+
 ###### 生命周期
 
-pomy 有一个生命周期，当你运行 pomy package 的时候被调用。这条命令告诉 pomy 执行一系列的有序的步骤，直到到达你指定的生命周期。遍历生命周期旅途中的一个影响就是，pomy 运行了许多默认的插件目标，这些目标完成了像压缩打包这样的工作。
+> pomy 有一个生命周期，当你运行 pomy package 的时候被调用。这条命令告诉 pomy 执行一系列的有序的步骤，直到到达你指定的生命周期。遍历生命周期旅途中的一个影响就是，pomy 运行了许多默认的插件目标，这些目标完成了像压缩打包这样的工作。
 
-pomy预定义了许多的阶段（phase）,我们先来看完整的pomy生命周期： 
-生命周期 阶段描述 
+pomy预定义了许多的阶段（phase）,我们先来看完整的pomy生命周期（阶段描述）： 
+
 1. clean lifecycle
     * pre-clean
     * clean
@@ -94,6 +99,7 @@ pomy预定义了许多的阶段（phase）,我们先来看完整的pomy生命周
 
 #### how
 1. 创建一个pomy项目：
+
     ```
     $ mkdir pomy-test && cd pomy-test
     $ npm install pomy -g
@@ -101,7 +107,9 @@ pomy预定义了许多的阶段（phase）,我们先来看完整的pomy生命周
     $ 编辑pomy.json配置文件
     $ pomy package
     ```
+
 2. 克隆一个pomy项目（e.g. cdportal）并执行打包：
+
     ```
     $ git clone git@git.dev.sh.ctripcorp.com:cdportal/cd-surface.git static
     $ npm install pomy -g
@@ -109,6 +117,7 @@ pomy预定义了许多的阶段（phase）,我们先来看完整的pomy生命周
     ```
     
 3. 对项目代码进行格式化
+
     ```
     $ pomy format:js //格式化所有js
     $ pomy format:css //格式化所有css
@@ -118,7 +127,9 @@ pomy预定义了许多的阶段（phase）,我们先来看完整的pomy生命周
     
     $ pomy format //格式化所有
     ```
+
 4. 升级pomy
+
     ```
     $ pomy upgrade
     ```
@@ -126,26 +137,36 @@ pomy预定义了许多的阶段（phase）,我们先来看完整的pomy生命周
     ```
     $ pomy update:pomy
     ```
+
 5. 修改pomy配置
+
     ```
     $ pomy config --update 1.3.3 --target local
     ```
+
 6. 发布
+
     ```
     $ pomy deploy --target local/fat/uat/prod
     ```
+
 7. clean
+
     ```
     $ pomy clean
     ```
+
 8. site
+
     ```
     $ pomy site:deploy
     $ pomy site:run
     $ pomy site:stop
     $ pomy site:restart
     ```
-9.jshint
+
+9. jshint
+
     ```
     $ pomy jshint
     ```
